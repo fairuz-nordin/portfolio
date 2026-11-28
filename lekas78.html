@@ -66,7 +66,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-
 <h2 id="manualTitle">Set position manually</h2>
 <form method="dialog">
 <label for="manual">Distance ridden</label> <output id="manualValue" for="manual">0.0 km</output>
-<input id="manual" type="range" min="0" max="77.5573" step="any" value="0">
+<input id="manual" type="range" min="0" step="any" value="0">
 <button type="submit">Done</button>
 </form>
 </dialog>
@@ -319,6 +319,7 @@ byId('leg').onchange = () => {
   if (watch !== null && latest && Date.now() - latest.timestamp < 20000) match(latest);
 };
 byId('manualOpen').onclick = () => byId('manualDialog').showModal();
+byId('manual').max = total;
 byId('manual').oninput = event => {
   stopGps();
   matched = null;
