@@ -6,62 +6,61 @@
 <meta name="theme-color" content="#101317">
 <title>LEKAS · Ride Tracker</title>
 <style>
-:root{color-scheme:dark;--bg:#101317;--panel:#191e25;--border:#313a46;--ink:#f2f5fa;--muted:#aeb9ca;--accent:#c6ff63}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
-main{max-width:740px;margin:auto;padding:22px max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left))}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}h1{font-size:clamp(23px,6vw,36px);letter-spacing:-.05em;margin:0}header p{margin:4px 0 0;color:var(--muted)}button,select{min-height:44px;border-radius:9px;font:inherit;font-weight:650;cursor:pointer}button{padding:8px 14px;border:0;color:#111a08;background:var(--accent);white-space:nowrap}select{padding:6px;background:var(--bg);border:1px solid var(--border);color:var(--ink)}
-section{border:1px solid var(--border);border-radius:15px;background:var(--panel);padding:16px;margin-top:12px}h2{font-size:1.1rem;margin:0}p{line-height:1.45}.status{color:var(--muted);margin:0 0 8px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 13px}.metrics span{display:block;color:var(--muted);font-size:.9rem}.metrics strong{font-size:clamp(30px,9vw,58px);letter-spacing:-.065em;font-variant-numeric:tabular-nums}.metrics strong small{font-size:.5em;letter-spacing:normal}.metrics div:first-child strong{color:var(--accent)}
-progress{width:100%;height:10px;border:none;border-radius:8px;overflow:hidden;display:block;appearance:none;background:#303a47}progress::-webkit-progress-bar{background:#303a47}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}.chart-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.chart-top span{color:var(--muted);font-size:.9rem}canvas{width:100%;height:214px;display:block;margin:8px 0 2px}.legend{color:var(--muted);font-size:.9rem;margin:0}.legend b{color:var(--accent)}.ahead{margin:10px 0 0}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls label{color:var(--muted)}details{margin-top:10px;color:var(--muted)}summary{cursor:pointer;padding:8px 0}input[type=range]{width:100%;accent-color:var(--accent);height:30px}footer{margin-top:15px;color:var(--muted);font-size:.85rem;line-height:1.4}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
-
-.map-card{padding:0;overflow:hidden}.map-heading,.map-bottom{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.map-heading span,.map-bottom span{font-size:.875rem;color:var(--muted)}.map-bottom{border-top:1px solid var(--border)}.map-bottom a{color:#d5e6fa;font-size:.875rem;text-underline-offset:3px}
-.route-map{display:block;width:100%;height:auto;max-height:365px;background:#141920}.map-grid{stroke:#28313d;stroke-width:.6}.map-label{fill:#edf4fc;font:650 13px system-ui;paint-order:stroke;stroke:#141920;stroke-width:3px;stroke-linejoin:round}.map-meta{fill:#aabbd1;font:12px system-ui;paint-order:stroke;stroke:#141920;stroke-width:3px}.map-pin{cursor:pointer;outline-offset:3px}.map-pin:focus-visible{outline:2px solid #fff}
-.metrics div+div{border-left:1px solid var(--border);padding-left:14px}.status{margin-bottom:4px}
-
-/* Keep the ride dashboard inside the phone's visible viewport. */
-main{height:100vh;height:100dvh;width:100%;max-width:min(100%,calc(100dvh * .5625));padding:max(8px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));display:grid;grid-template-rows:auto minmax(0,1.5fr) auto minmax(0,1fr) auto;gap:7px}
-main>header,main>section{margin:0;min-width:0}header{gap:6px}header h1{font-size:clamp(19px,5.5vw,28px);line-height:1.06}header p{font-size:.75rem;line-height:1.15}
-button,select{min-height:40px;font-size:.85rem;padding:5px 9px}.map-card{display:grid;grid-template-rows:auto minmax(0,1fr) auto}.map-heading,.map-bottom{padding:5px 9px;gap:3px 8px}.map-bottom{min-height:27px}
-h2{font-size:.95rem}.map-heading span,.map-bottom span,.chart-top span{font-size:.73rem}.route-map{width:100%;height:100%;max-height:none;min-height:0}.map-pin{cursor:default}
-.progress-card,.elevation-card,.controls-card{padding:6px 9px}.progress-card .status,.progress-card .ahead{font-size:.73rem;line-height:1.2;margin:1px 0 4px}.progress-card .ahead{margin:4px 0 1px}.metrics{gap:8px;margin:3px 0 5px}.metrics span{font-size:.73rem}.metrics strong{font-size:clamp(27px,8vw,44px);line-height:1.05}progress{height:7px}
-.elevation-card{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}.elevation-card canvas{height:100%;min-height:0;margin:0}.elevation-card .legend,.elevation-card .ahead{font-size:.72rem;line-height:1.18;margin:3px 0 0}
-.controls{flex-wrap:nowrap;gap:6px}.controls label{font-size:.75rem;white-space:nowrap}.controls #manualOpen{margin-left:auto;background:#303a47;color:var(--ink)}
-dialog{width:min(360px,calc(100% - 24px));border:1px solid var(--border);border-radius:15px;background:var(--panel);color:var(--ink);padding:16px}dialog::backdrop{background:#000b}dialog form{margin-top:10px}dialog input{margin:8px 0}
-@media(max-height:620px){main{gap:4px;padding-block:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-bottom))}.map-heading,.map-bottom{padding-block:3px}button,select{min-height:36px}.progress-card,.controls-card,.elevation-card{padding-block:4px}}
+:root{color-scheme:dark;--bg:#191e24;--ink:#f4f5f7;--muted:#c6cbd2;--lime:#bfff00}
+*{box-sizing:border-box}
+body{margin:0;background:#101317;color:var(--ink);font:16px system-ui,sans-serif}
+main{height:100vh;height:100dvh;width:min(100%,460px);margin:auto;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,3fr) minmax(0,1fr) auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:max(10px,env(safe-area-inset-top)) 15px 4px}
+h1,h2,p{margin:0}h1{font-size:clamp(19px,6vw,27px);line-height:1.05;letter-spacing:-.04em}
+button,select{font:inherit;color:inherit;min-height:40px;border:1px solid #4b535e;border-radius:9px;background:#12161b;padding:5px 9px;cursor:pointer}
+.gps-button{border-color:#84934e;border-radius:99px;color:#e3e8d6;font-weight:750;white-space:nowrap;padding-inline:10px}
+.gps-button::before{content:'';display:inline-block;width:.68em;height:.68em;border-radius:50%;background:#778073;margin-right:6px}
+.gps-button[data-state=live]{color:var(--lime);border-color:var(--lime)}.gps-button[data-state=live]::before{background:var(--lime)}
+.gps-button[data-state=searching]::before{background:#ffd37b}
+.course{position:relative;min-height:0;container-type:size}
+.route-map{display:block;width:100%;height:100%}
+.ride-data{position:absolute;top:23%;right:6%;width:28%;display:grid;gap:clamp(6px,2.7cqh,17px);text-align:right}
+.reading label,.leg-label{display:block;text-align:left;color:var(--muted);font-size:clamp(10px,3vw,13px);text-transform:uppercase}
+.reading strong{display:block;font-size:clamp(23px,7.5vw,36px);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.08;margin-top:3px}
+.reading small{font-size:.57em}.leg-label select{width:100%;font-size:.88rem;text-transform:none;margin-top:4px;min-height:32px}
+.status{font-size:11px;color:var(--muted);line-height:1.15}.manual-open{min-height:28px;padding:2px 0;border:0;background:none;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:11px}
+.elevation{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);margin:0 15px 7px}
+.elevation h2{font-size:15px}.elevation canvas{display:block;width:100%;height:100%;min-height:0}
+.checkpoint{display:flex;gap:10px;align-items:center;justify-content:center;background:var(--lime);color:#111600;padding:8px 12px max(8px,env(safe-area-inset-bottom));min-height:49px}
+.checkpoint svg{flex:none}.checkpoint-label{font-weight:800;line-height:1.12}.checkpoint-label small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+#nextDistance{font-weight:850;font-size:clamp(18px,6.2vw,29px);white-space:nowrap;margin-left:8px}
+dialog{width:min(350px,calc(100% - 24px));border:1px solid #4b535e;border-radius:14px;background:var(--bg);color:var(--ink);padding:16px}dialog::backdrop{background:#000b}dialog form{margin-top:8px}dialog input{display:block;width:100%;height:32px;accent-color:var(--lime);margin:8px 0}
+button:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media(max-height:560px){.ride-data{top:15%;gap:3px}.reading strong{font-size:23px}.status{display:none}.checkpoint{min-height:39px;padding-top:4px}header{padding-top:5px}}
 </style>
 </head>
 <body>
 <main>
-<header><div><h1>LEKAS Ride Tracker</h1><p>78 km category · 28 Nov 2026</p></div><button id="gps" type="button">Use GPS</button></header>
-<section class="map-card" aria-label="Course map">
-<div class="map-heading"><h2>Course map</h2><span>LEKAS Highway · E21</span></div>
-<svg id="routeMap" class="route-map" viewBox="0 0 360 292" role="group" aria-label="GPS route map with start and finish, water stations and turnaround">
-<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" class="map-grid"/></pattern></defs>
-<rect width="360" height="292" fill="url(#grid)"/>
-<path d="M327 47V25m-5 6 5-6 5 6" stroke="#aabbd1" stroke-width="1.5" fill="none"/>
-<text x="327" y="18" text-anchor="middle" class="map-meta">N</text>
-<path id="routeCasing" fill="none" stroke="#0b1015" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="mapRoute" fill="none" stroke="#b2d4f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="mapRidden" fill="none" stroke="#c6ff63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<header><h1>LEKAS Ride Tracker</h1><button id="gps" class="gps-button" type="button" aria-pressed="false" aria-label="Start GPS">GPS</button></header>
+<section class="course" aria-label="Course map and ride progress">
+<svg id="routeMap" class="route-map" viewBox="0 0 360 346" role="img" aria-label="Course map with start and finish, three water stations and turnaround">
+<text x="312" y="26" text-anchor="middle" fill="#f4f5f7" font-size="17">N</text>
+<path d="M312 54V32m-6 11 6-11 6 11" fill="none" stroke="#e0e4e9" stroke-width="1"/>
+<path id="mapRoute" fill="none" stroke="#dce1e8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
 <g id="mapPins"></g>
-<circle id="mapPosition" r="7" fill="#c6ff63" stroke="#101317" stroke-width="2.5" visibility="hidden" pointer-events="none"/>
+<circle id="mapPosition" r="10" fill="#bfff00" stroke="#191e24" stroke-width="2.5" visibility="hidden"/>
 </svg>
-<div class="map-bottom"><span id="nextWater">First water stop · Setul Layby, km 27</span></div>
+<div class="ride-data">
+<div class="reading"><label for="km">Distance left</label><strong><output id="km">—</output> <small>km</small></strong></div>
+<div class="reading"><label for="percent">Remaining</label><strong><output id="percent">—%</output></strong></div>
+<label class="leg-label">Route leg<select id="leg"><option value="auto">Auto</option><option value="out">Outbound</option><option value="back">Return</option></select></label>
+<p class="status" id="status" role="status">GPS off</p>
+<button class="manual-open" id="manualOpen" type="button">Set position</button>
+</div>
 </section>
-<section class="progress-card" aria-label="Ride progress">
-<p class="status" id="status" role="status">Allow location access to find your position.</p>
-<div class="metrics"><div><span>Distance left</span><strong><span id="km" style="display:inline;color:inherit;font-size:inherit">—</span> <small>km</small></strong></div><div><span>Remaining</span><strong id="percent">—%</strong></div></div>
-<progress id="bar" max="100" value="0" aria-label="Percentage completed"></progress>
-<p class="ahead" id="completed">77.56 km recorded course</p>
+<section class="elevation" aria-label="Route elevation">
+<h2>Elevation</h2>
+<canvas id="chart" role="img" aria-label="Full course elevation profile"></canvas>
 </section>
-<section class="elevation-card" aria-label="Route elevation">
-<div class="chart-top"><h2>Elevation profile</h2><span id="elevation">Metres above sea level</span></div>
-<canvas id="chart" role="img" aria-label="Full elevation profile from start to finish"></canvas>
-<p class="legend"><b>● Current position</b> · Light line shows the next 5 km</p>
-<p id="ahead" class="ahead">Your upcoming climb and descent will appear here.</p>
-</section>
-<section class="controls-card" aria-label="Tracking controls">
-<div class="controls"><label for="leg">Route leg</label><select id="leg"><option value="auto">Auto</option><option value="out">Outbound</option><option value="back">Return</option></select><button id="manualOpen" type="button">Set position</button></div>
+<section class="checkpoint" aria-label="Next checkpoint">
+<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path id="checkpointIcon" d="M12 2C9 6 5 10 5 15a7 7 0 0 0 14 0c0-5-4-9-7-13Z"/></svg>
+<div class="checkpoint-label"><small id="checkpointType">First water stop</small><span id="nextWater">Setul Layby</span></div>
+<output id="nextDistance" aria-label="Distance to next checkpoint">27.0 km</output>
 </section>
 <dialog id="manualDialog" aria-labelledby="manualTitle">
 <h2 id="manualTitle">Set position manually</h2>
@@ -102,7 +101,7 @@ const svg = (tag, attributes, label) => {
   if (label) el.textContent = label;
   return el;
 };
-const mapXY = ([lat,lon]) => [156 + (lon - 101.815) * 1049, 28 + (2.96 - lat) * 1050];
+const mapXY = ([lat,lon]) => [51 + (lon - 101.815) * 1420, 25 + (2.96 - lat) * 1360];
 function coordinatesAt(distance) {
   let low = 0, high = route.length - 1;
   while (high - low > 1) {
@@ -122,36 +121,36 @@ function routePath(points) {
 }
 function initMap() {
   const path = routePath(graphPoints);
-  byId('routeCasing').setAttribute('d',path);
   byId('mapRoute').setAttribute('d',path);
   for (const mark of marks) {
     const [x,y] = mapXY(coordinatesAt(mark.m));
     const g = svg('g',{class:'map-pin'});
-    g.append(svg('rect',{x:9,y:mark.y-14,width:146,height:39,fill:'transparent'}));
-    g.append(svg('path',{d:'M149 '+(mark.y+2)+' H'+(x-13)+' L'+x+' '+y,fill:'none',stroke:'#677a8f','stroke-width':1}));
-    g.append(svg('circle',{cx:x,cy:y,r:8,fill:'#141920',stroke:mark.kind==='water'?'#78cfff':mark.kind==='turn'?'#ffd27b':'#fff','stroke-width':2}));
-    if(mark.kind==='water'){
-      g.append(svg('path',{d:'M0 -4 C-1 -2 -3 0 -3 2 A3 3 0 0 0 3 2 C3 0 1 -2 0 -4Z',transform:'translate('+x+' '+y+')',fill:'#78cfff'}));
+    g.append(svg('title',{},mark.name + ' · ' + mark.detail));
+    g.append(svg('circle',{cx:x,cy:y,r:10,fill:'#191e24',stroke:mark.kind==='turn'?'#c6ff63':'#dce1e8','stroke-width':2.5}));
+    if (mark.kind === 'water') {
+      g.append(svg('path',{d:'M0 -5 C-2 -2 -4 0 -4 2 A4 4 0 0 0 4 2 C4 0 2 -2 0 -5Z',transform:'translate('+x+' '+y+')',fill:'#dce1e8'}));
     } else {
-      g.append(svg('text',{x,y:y+3,'text-anchor':'middle',fill:'#fff','font-size':9},mark.kind==='venue'?'⚑':'↶'));
+      g.append(svg('text',{x,y:y+4,'text-anchor':'middle',fill:'#dce1e8','font-size':12},mark.kind==='venue'?'⚑':'↶'));
     }
-    g.append(svg('text',{x:13,y:mark.y,class:'map-label'},mark.name));
-    g.append(svg('text',{x:13,y:mark.y+15,class:'map-meta'},mark.detail));
     byId('mapPins').append(g);
   }
 }
 function updateMap(distance) {
   const point = coordinatesAt(distance);
   const [x,y] = mapXY(point);
-  byId('mapRidden').setAttribute('d', routePath([...graphPoints.filter(p=>p[2]<distance),point]));
   const dot = byId('mapPosition');
   dot.setAttribute('cx',x);
   dot.setAttribute('cy',y);
   dot.setAttribute('visibility','visible');
-  const next = waterStops.find(p=>p.m >= distance);
-  byId('nextWater').textContent = next
-    ? 'Next water · '+ next.name +' in '+ ((next.m-distance)/1000).toFixed(1) +' km'
-    : 'All water stations passed';
+  const next = waterStops.find(stop => stop.m >= distance);
+  const finished = distance >= total - 1;
+  byId('checkpointType').textContent = next ? 'Next water stop' : finished ? 'Finished' : 'Finish line';
+  byId('nextWater').textContent = next ? next.name : 'Kajang Selatan';
+  byId('nextDistance').textContent = ((next ? next.m - distance : total - distance) / 1000).toFixed(1) + ' km';
+  byId('checkpointIcon').setAttribute('d', next
+    ? 'M12 2C9 6 5 10 5 15a7 7 0 0 0 14 0c0-5-4-9-7-13Z'
+    : 'M5 22V3m0 1c5-4 9 3 15 0v10c-6 3-10-4-15 0');
+
 }
 
 function pointAt(distance) {
@@ -222,24 +221,9 @@ function render(distance, status) {
   byId('status').textContent = status;
   byId('km').textContent = (left / 1000).toFixed(1);
   byId('percent').textContent = pct.toFixed(1) + '%';
-  byId('bar').value = 100 - pct;
-  byId('completed').textContent = (progress / 1000).toFixed(1) + ' of ' + (total / 1000).toFixed(2) + ' km ridden';
   byId('manual').value = progress;
   byId('manualValue').textContent = (progress / 1000).toFixed(1) + ' km';
-  byId('elevation').textContent = Math.round(pointAt(progress)[1]) + ' m here';
-  const end = Math.min(total, progress + 5000);
-  let up = 0, down = 0, last = pointAt(progress)[1];
-  // Sample at 100 m to reduce recording noise in the climb estimate.
-  for (let m = Math.min(progress + 100, end); end > progress; m = Math.min(m + 100, end)) {
-    const z = pointAt(m)[1];
-    up += Math.max(0, z - last);
-    down += Math.max(0, last - z);
-    last = z;
-    if (m === end) break;
-  }
-  byId('ahead').textContent = left < 1 ? 'End of recorded course' :
-    'Next ' + ((end - progress) / 1000).toFixed(1) + ' km · ' + Math.round(up) +
-    ' m climbing · ' + Math.round(down) + ' m descending';
+  if (status.startsWith('Live GPS')) byId('gps').dataset.state = 'live';
   canvas.setAttribute('aria-label', 'Full route elevation profile. Position at kilometre ' + (progress / 1000).toFixed(1));
   draw();
 }
@@ -284,12 +268,13 @@ function match(fix) {
   candidates.sort((a, b) => a.score - b.score);
   const best = candidates[0];
   if (!best) {
-    byId('status').textContent = 'GPS outside the expected course position. Check your route leg.';
+    byId('gps').dataset.state = 'searching';
+    byId('status').textContent = 'Off course · check route leg';
     return;
   }
   const alternate = candidates.find(p => Math.abs(p.m - best.m) > 650);
   if (matched === null && leg === 'auto' && alternate && alternate.score - best.score < 36) {
-    byId('status').textContent = 'Two route positions fit. Keep moving or choose Outbound / Return.';
+    byId('status').textContent = 'Choose Outbound or Return';
     return;
   }
   matched = matched === null ? best.m : Math.max(matched, best.m);
@@ -300,7 +285,9 @@ function match(fix) {
 function stopGps() {
   if (watch !== null) navigator.geolocation.clearWatch(watch);
   watch = null;
-  byId('gps').textContent = 'Use GPS';
+  byId('gps').dataset.state = 'off';
+  byId('gps').setAttribute('aria-pressed', 'false');
+  byId('gps').setAttribute('aria-label', 'Start GPS');
 }
 
 function startGps() {
@@ -308,8 +295,10 @@ function startGps() {
     byId('status').textContent = 'GPS needs a secure browser page. Manual mode is available.';
     return;
   }
-  byId('status').textContent = 'Finding your GPS position…';
-  byId('gps').textContent = 'Stop GPS';
+  byId('status').textContent = 'Finding GPS…';
+  byId('gps').dataset.state = 'searching';
+  byId('gps').setAttribute('aria-pressed', 'true');
+  byId('gps').setAttribute('aria-label', 'Stop GPS');
   watch = navigator.geolocation.watchPosition(fix => {
     latest = fix;
     match(fix);
@@ -338,7 +327,8 @@ byId('manual').oninput = event => {
 setInterval(() => {
   if (watch !== null && latest && Date.now() - latest.timestamp > 25000 &&
     byId('status').textContent.startsWith('Live GPS')) {
-    byId('status').textContent = 'GPS signal paused · showing last matched position';
+    byId('gps').dataset.state = 'searching';
+    byId('status').textContent = 'GPS paused · last position';
   }
 }, 5000);
 initMap();
