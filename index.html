@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fairuz Nordin, motion designer and visual storyteller based in Malaysia.">
+<title>Fairuz Nordin | Motion Designer</title>
+<style>
+* { box-sizing: border-box; }
+html { background: #1b111a; }
+body { margin: 0; color: #fff2dc; font-family: system-ui, sans-serif; }
+.scroll-story { height: 230svh; position: relative; }
+.stage { height: 100svh; min-height: 34rem; position: sticky; top: 0; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 50% 75%, #a4636c 0%, #712d47 37%, #351a33 85%); }
+.hero { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; pointer-events: none; }
+h1 { margin: 12svh 0 0; color: #ffdec3; font-family: Impact, "Arial Black", system-ui, sans-serif; font-size: min(25vw, 23rem); font-weight: 900; line-height: .94; letter-spacing: -.04em; transform: scaleX(.88); white-space: nowrap; }
+.character { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+#model { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+#model-status { position: absolute; inset: 60% 1rem auto; margin: 0; text-align: center; }
+.about { position: absolute; z-index: 2; left: 55%; right: 7%; top: 36%; opacity: 0; transform: translateY(2rem); pointer-events: none; }
+.eyebrow { margin: 0 0 1rem; color: #edb7b6; font-size: .7rem; text-transform: uppercase; letter-spacing: .22em; }
+.about h2 { margin: 0 0 1.4rem; font-size: clamp(2.6rem, 6vw, 6rem); line-height: .95; letter-spacing: -.06em; }
+.about .bio { margin: 0; max-width: 35ch; color: #f1d7dd; font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.65; }
+.scroll-hint { position: absolute; bottom: 1.5rem; left: 0; right: 0; z-index: 2; margin: 0; text-align: center; font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: #ffdec3; }
+@media (max-width: 650px) {
+ .stage { min-height: 0; }
+ h1 { margin-top: 17svh; font-size: 26vw; }
+ .about { left: 8%; right: 8%; top: 65%; }
+ .about h2 { margin-bottom: .8rem; font-size: clamp(2rem, 8vw, 3rem); }
+ .about .bio { max-width: 46ch; font-size: clamp(.85rem, 3.6vw, 1rem); line-height: 1.5; }
+ .eyebrow { margin-bottom: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .scroll-hint { letter-spacing: .1em; } }
+</style>
+</head>
+<body>
+<main class="scroll-story">
+ <div class="stage">
+  <section class="hero" aria-labelledby="name"><h1 id="name">FAIRUZ</h1></section>
+  <div class="character">
+   <canvas id="model" aria-label="3D avatar of Fairuz. Scroll to rotate from a full-length view into an upper-body portrait."></canvas>
+   <p id="model-status" role="status">Loading 3D character…</p>
+  </div>
+  <section class="about" aria-labelledby="about" aria-hidden="true">
+   <p class="eyebrow">A little about me</p>
+   <h2 id="about">About me</h2>
+   <p class="bio">I’m Fairuz Nordin, a motion designer and visual storyteller based in Malaysia. I work across motion graphics, video and 3D. Away from the screen, I’m a dad of three, a cyclist and a coffee enthusiast.</p>
+  </section>
+  <p class="scroll-hint">Scroll to meet Fairuz ↓</p>
+ </div>
+</main>
+<noscript><p>Please enable JavaScript to view the 3D avatar. I’m Fairuz Nordin, a motion designer and visual storyteller based in Malaysia.</p></noscript>
+<script src="viewer.js" defer></script>
+</body>
+</html>
