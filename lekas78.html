@@ -23,7 +23,7 @@ button,select{font:inherit;color:inherit;min-height:40px;border:1px solid #4b535
 .reading label,.leg-label{display:block;text-align:left;color:var(--muted);font-size:clamp(10px,3vw,13px);text-transform:uppercase}
 .reading strong{display:block;font-size:clamp(23px,7.5vw,36px);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.08;margin-top:3px}
 .reading small{font-size:.57em}.leg-label select{width:100%;font-size:.88rem;text-transform:none;margin-top:4px;min-height:32px}
-.status{font-size:11px;color:var(--muted);line-height:1.15}.manual-open{min-height:28px;padding:2px 0;border:0;background:none;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:11px}
+.status{font-size:11px;color:var(--muted);line-height:1.15}.map-tools{position:absolute;left:15px;bottom:4px;display:grid;justify-items:center;color:var(--ink)}.manual-open{min-height:28px;padding:2px 0;border:0;background:none;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:11px}
 .elevation{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);margin:0 15px 7px}
 .elevation h2{font-size:15px}.elevation canvas{display:block;width:100%;height:100%;min-height:0}
 .checkpoint{display:flex;gap:10px;align-items:center;justify-content:center;background:var(--lime);color:#111600;padding:8px 12px max(8px,env(safe-area-inset-bottom));min-height:49px}
@@ -39,18 +39,22 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-
 <header><h1>LEKAS Ride Tracker</h1><button id="gps" class="gps-button" type="button" aria-pressed="false" aria-label="Start GPS">GPS</button></header>
 <section class="course" aria-label="Course map and ride progress">
 <svg id="routeMap" class="route-map" viewBox="0 0 360 346" role="img" aria-label="Course map with start and finish, three water stations and turnaround">
-<text x="29" y="302" text-anchor="middle" fill="#f4f5f7" font-size="17">N</text>
-<path d="M29 330V308m-6 11 6-11 6 11" fill="none" stroke="#e0e4e9" stroke-width="1"/>
 <path id="mapRoute" fill="none" stroke="#dce1e8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
 <g id="mapPins"></g>
 <circle id="mapPosition" r="10" fill="#bfff00" stroke="#191e24" stroke-width="2.5" visibility="hidden"/>
 </svg>
+<div class="map-tools">
+<svg width="24" height="38" viewBox="0 0 24 38" aria-hidden="true">
+<text x="12" y="12" text-anchor="middle" fill="currentColor" font-size="14">N</text>
+<path d="M12 36V17m-5 9 5-9 5 9" fill="none" stroke="currentColor" stroke-width="1"/>
+</svg>
+<button class="manual-open" id="manualOpen" type="button">Set position</button>
+</div>
 <div class="ride-data">
 <div class="reading"><label for="km">Distance left</label><strong><output id="km">—</output> <small>km</small></strong></div>
 <div class="reading"><label for="percent">Remaining</label><strong><output id="percent">—%</output></strong></div>
 <label class="leg-label">Route leg<select id="leg"><option value="auto">Auto</option><option value="out">Outbound</option><option value="back">Return</option></select></label>
 <p class="status" id="status" role="status">GPS off</p>
-<button class="manual-open" id="manualOpen" type="button">Set position</button>
 </div>
 </section>
 <section class="elevation" aria-label="Route elevation">
@@ -323,7 +327,7 @@ byId('manual').max = total;
 byId('manual').oninput = event => {
   stopGps();
   matched = null;
-  render(Number(event.target.value), 'Manual position');
+  render(Number(event.target.value), '');
 };
 setInterval(() => {
   if (watch !== null && latest && Date.now() - latest.timestamp > 25000 &&
